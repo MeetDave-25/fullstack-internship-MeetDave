@@ -29,5 +29,12 @@ This repository contains my tasks, practice work, and projects completed during 
 - [ ] Final Project
 
 ---
+## Git & GitHub Practice
+
+Successfully completed:
+- Repository initialization
+- Git configuration
+- Creating and managing commits
+- Pushing changes to GitHub
 
 **Created by Meet Dave**
