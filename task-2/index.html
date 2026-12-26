@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet Dave portfolio</title>
+  <meta name="description" content="The pop-up book portfolio of Meet Dave, a BCA student and full-stack developer from Ahmedabad who builds web apps and researches explainable AI.">
+  <meta name="theme-color" content="#ffc629">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/3d/scene.js" defer></script>
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- HEADER: the cover of the book -->
+  <header id="top">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <label class="xray" for="xray">
+      <input type="checkbox" id="xray">
+      X-ray the HTML
+    </label>
+
+    <div class="spread cover" data-spread>
+        <div class="text">
+          <h1>Meet Dave</h1>
+          <p class="lead">BCA student, full-stack developer and AI researcher from Ahmedabad, looking for an internship with a strong team.</p>
+          <p>I’ve written books of my own, so I made my portfolio one too. Scroll to open it.</p>
+          <p class="actions">
+            <a class="button" href="#about">Open the book</a>
+            <a href="#contact">Skip to contact</a>
+          </p>
+        </div>
+        <figure>
+          <img src="assets/spread-0.webp" alt="A closed red cloth book with Meet Dave stamped on the cover in gold" width="850" height="860">
+        </figure>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ABOUT -->
+    <section id="about" class="spread" data-spread aria-labelledby="about-title">
+        <div class="text">
+          <h2 id="about-title">About</h2>
+          <p class="lead">I think like a chess player: find the problem, plan three steps ahead, then build the thing that solves it.</p>
+          <p>I’m in the third year of my BCA at L J College of Computer Applications. Most of my time goes into turning ideas into working apps with Python, TypeScript and AI, and into research on AI that can explain its own answers.</p>
+          <p>Away from the keyboard I play chess, read novels, write, design posters and build games for college events. I also won a mime award at the Gujarat University Youth Fest.</p>
+        </div>
+        <figure>
+          <img src="assets/spread-1.webp" alt="Pop-up study with a paper cut-out of Meet Dave in a black suit behind a desk, between two tall bookshelves" width="850" height="860" loading="lazy">
+        </figure>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="spread" data-spread aria-labelledby="skills-title">
+        <div class="text">
+          <h2 id="skills-title">Skills</h2>
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>Python</li>
+            <li>TypeScript</li>
+            <li>C++</li>
+            <li>Java</li>
+            <li>C</li>
+          </ul>
+          <h3>Web and backend</h3>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Tailwind</li>
+            <li>Laravel</li>
+            <li>Supabase</li>
+            <li>Prisma</li>
+          </ul>
+          <h3>AI and security</h3>
+          <ul class="tags">
+            <li>Generative AI</li>
+            <li>Explainable AI</li>
+            <li>Prompt engineering</li>
+            <li>Cybersecurity</li>
+          </ul>
+          <h3>Tools</h3>
+          <ul class="tags">
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Vercel</li>
+            <li>Figma</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="assets/spread-2.webp" alt="Pop-up tree with a skill written on each leaf" width="850" height="860" loading="lazy">
+        </figure>
+    </section>
+
+    <!-- PROJECTS: one page of the book for each article -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <article class="spread aira" data-spread>
+        <div class="text">
+          <h3>AiRA</h3>
+          <p>A full-stack app with team features, file storage and a Prisma database layer, deployed on Vercel.</p>
+          <p class="tech">Next.js, TypeScript, Prisma, Tailwind</p>
+          <p class="links"><a href="https://aira-labs.vercel.app">Visit AiRA</a> <a href="https://github.com/MeetDave-25/AiRA">AiRA code</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-3.webp" alt="Pop-up of three teammates in front of a giant app window with chat bubbles" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="spread codeverse" data-spread>
+        <div class="text">
+          <h3>CodeVerse Campus</h3>
+          <p>Coding practice as a game for college students, sorted by year and semester, with badges, streaks and leaderboards.</p>
+          <p class="tech">React, TypeScript</p>
+          <p class="links"><a href="https://github.com/MeetDave-25/CodeVerse-cam">CodeVerse code</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-4.webp" alt="Pop-up of a college building behind a winners’ podium with a gold trophy" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="spread sparsh" data-spread>
+        <div class="text">
+          <h3>Sparsh Divine Art Studio</h3>
+          <p>An online store for handmade candles, resin art and jewellery, with custom orders, WhatsApp ordering and an admin panel.</p>
+          <p class="tech">Next.js, Vercel</p>
+          <p class="links"><a href="https://sparsh-divine-art-studio-nine.vercel.app/">Visit the Sparsh store</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-5.webp" alt="Pop-up of a red craft shop with a striped awning and lit candles" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="spread budget" data-spread>
+        <div class="text">
+          <h3>BudgetBuddy</h3>
+          <p>A budget tracker for students. Log expenses, set monthly limits and see where the money goes.</p>
+          <p class="tech">React, TypeScript, Supabase</p>
+          <p class="links"><a href="https://github.com/MeetDave-25/Budget_buddy">BudgetBuddy code</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-6.webp" alt="Pop-up of a pink piggy bank with rupee coins in front of a rising chart" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="spread codesprint" data-spread>
+        <div class="text">
+          <h3>CodeSprint Labs</h3>
+          <p>A student internship platform with interactive 3D graphics and animated page transitions.</p>
+          <p class="tech">Next.js, Three.js, Framer Motion</p>
+          <p class="links"><a href="https://github.com/MeetDave-25/CodeSprintLabs">CodeSprint Labs code</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-7.webp" alt="Pop-up of a white and red rocket lifting off under a starry sky" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="spread smartagri" data-spread>
+        <div class="text">
+          <h3>SmartAgri</h3>
+          <p>A web app for farmers, designed in Figma and built mobile-first so it stays simple to use in the field.</p>
+          <p class="tech">TypeScript, Figma</p>
+          <p class="links"><a href="https://github.com/MeetDave-25/smartAgri">SmartAgri code</a></p>
+        </div>
+        <figure>
+          <img src="assets/spread-8.webp" alt="Pop-up of a green tractor in a wheat field with a barn, a windmill and a big sun" width="850" height="860" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="spread" data-spread aria-labelledby="education-title">
+        <div class="text">
+          <h2 id="education-title">Education</h2>
+          <article>
+            <h3>Bachelor of Computer Applications</h3>
+            <p class="lead">L J College of Computer Applications, Ahmedabad</p>
+            <p>Gujarat University, now in my third year. I ranked in the university’s top 10 in each of my first four semesters.</p>
+            <ol class="ranks">
+              <li>Semester 1 <strong>5th</strong></li>
+              <li>Semester 2 <strong>4th</strong></li>
+              <li>Semester 3 <strong>4th</strong></li>
+              <li>Semester 4 <strong>8th</strong></li>
+            </ol>
+          </article>
+          <article>
+          <h3>Research</h3>
+          <p><strong>An Explainable AI Framework for Early Burnout Risk Detection Using Behavioral and Self-Reported Indicators</strong></p>
+          <p>The model shows why someone is at risk, not only that they are. It won 3rd best poster at ICMOTARSS in Ahmedabad, <time datetime="2026-03-06">6</time> to <time datetime="2026-03-07">7 March 2026</time>. Mentored by Prof. Parth Joshi.</p>
+        </article>
+
+        <article>
+          <h3>Certificates and training</h3>
+          <ul>
+            <li><strong>AI Fundamentals</strong> Google on Coursera, <time datetime="2026-08">August 2026</time></li>
+            <li><strong>Vibe Coding Essentials</strong> Scrimba on Coursera, <time datetime="2026-04">April 2026</time></li>
+            <li><strong>Python internship</strong> CodeSprintLab, <time datetime="2025-10">October</time> to <time datetime="2025-11">November 2025</time></li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Outside the classroom</h3>
+          <ul>
+            <li><strong>1st runner-up, CMAT Abhivyakti</strong> Led our team’s talk on AI in India, <time datetime="2026-06">June 2026</time></li>
+            <li><strong>Workshop instructor</strong> Generative AI, prompt engineering and cybersecurity</li>
+            <li><strong>LJ Innovation Village 2026</strong> Team leader for two projects</li>
+          </ul>
+        </article>
+        </div>
+        <figure>
+          <img src="assets/spread-9.webp" alt="Pop-up of a college building behind four steps marked with my semester ranks: 5th, 4th, 4th and 8th" width="850" height="860" loading="lazy">
+        </figure>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="spread" data-spread aria-labelledby="contact-title">
+        <div class="text">
+          <h2 id="contact-title">Contact</h2>
+          <p class="lead">Write me a letter. I reply quickly.</p>
+          <form action="mailto:davemeet2505@gmail.com?subject=Hello%20from%20your%20portfolio" method="post" enctype="text/plain">
+          <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </p>
+          <p class="send">
+            <button type="submit">Send message</button>
+            <small>All fields are required. This opens your email app with the message filled in.</small>
+          </p>
+        </form>
+          <address>
+            <a href="mailto:davemeet2505@gmail.com">davemeet2505@gmail.com</a>
+            <a href="https://www.linkedin.com/in/meet-dave-087868391">LinkedIn</a>
+            <a href="https://github.com/MeetDave-25">GitHub</a>
+          </address>
+        </div>
+        <figure>
+          <img src="assets/spread-10.webp" alt="Pop-up of a red letterbox on a moonlit street with envelopes flying around it" width="850" height="860" loading="lazy">
+        </figure>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: the back cover -->
+  <footer class="spread" data-spread>
+        <div class="text">
+          <p class="end">Thanks for reading.</p>
+          <p><a href="#top">Read it again from the cover</a></p>
+          <p><small>© 2026 Meet Dave. Built with semantic HTML and CSS. The book and its paper scenes were modelled in Blender.</small></p>
+        </div>
+        <figure>
+          <img src="assets/spread-11.webp" alt="The closed book from the back, with The end stamped in gold" width="850" height="860" loading="lazy">
+        </figure>
+  </footer>
+
+</body>
+</html>
