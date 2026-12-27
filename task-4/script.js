@@ -77,13 +77,13 @@ const fields = [...form.querySelectorAll("input, textarea")];
 function getError(field) {
   const value = field.value.trim();
 
-  if (value === "") return `Enter your ${field.name}.`;
+  if (value === "") return `Enter your ${field.id}.`;
 
-  if (field.name === "email" && !EMAIL_PATTERN.test(value)) {
+  if (field.id === "email" && !EMAIL_PATTERN.test(value)) {
     return "Enter a valid email, like name@example.com.";
   }
 
-  if (field.name === "message" && value.length < MIN_MESSAGE) {
+  if (field.id === "message" && value.length < MIN_MESSAGE) {
     return `Write at least ${MIN_MESSAGE} characters. You have ${value.length} so far.`;
   }
 
@@ -96,6 +96,14 @@ function checkField(field) {
   document.querySelector(`#${field.id}-error`).textContent = error;
   field.setAttribute("aria-invalid", error !== "");
   return error === "";
+}
+
+// Builds a mailto link with the subject and message filled in
+function getMailLink() {
+  const [name, email, message] = fields.map((field) => field.value.trim());
+  const subject = `Portfolio message from ${name}`;
+  const body = `${message}\n\nFrom: ${name}\nEmail: ${email}`.replace(/\r?\n/g, "\r\n");
+  return `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // Turn off the browser's own pop-ups, so only our messages show
@@ -115,16 +123,19 @@ fields.forEach((field) => {
 });
 
 form.addEventListener("submit", (event) => {
+  // JavaScript handles the form, so the browser never posts it to the mailto address
+  event.preventDefault();
+
   const invalidFields = fields.filter((field) => !checkField(field));
 
   if (invalidFields.length > 0) {
-    event.preventDefault();
     formStatus.textContent = "";
     invalidFields[0].focus();
     return;
   }
 
-  // Everything is valid: the form continues and opens the visitor's email app
+  // Everything is valid: open the visitor's email app with the message filled in
+  window.location.href = getMailLink();
   const name = form.querySelector("#name").value.trim();
-  formStatus.textContent = `Thanks, ${name}. Press send in your email app to finish.`;
+  formStatus.textContent = `Thanks, ${name}. Press send in your email app to finish. If it did not open, use the email address below.`;
 });

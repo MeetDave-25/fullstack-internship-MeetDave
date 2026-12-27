@@ -23,7 +23,7 @@ This repository contains my tasks, practice work, and projects completed during 
 
 ## Internship Progress
 - [x] Git and GitHub Setup
-- [ ] Frontend Development
+- [x] Frontend Development
 - [ ] Backend Development
 - [ ] Database Integration
 - [ ] Final Project

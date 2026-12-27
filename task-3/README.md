@@ -19,7 +19,7 @@ The Day 2 portfolio page, styled with its own CSS file, `style.css`. There is no
 
 ## Screenshots
 
-- [Desktop view, 1440px](screenshots/desktop.png)
-- [Mobile view, 390px](screenshots/mobile.png)
+- [Desktop view, 1440px](screenshots/desktop.webp)
+- [Mobile view, 390px](screenshots/mobile.jpg)
 
 To view the page, open `index.html` in a browser.

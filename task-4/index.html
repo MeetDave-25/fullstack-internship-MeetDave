@@ -242,7 +242,7 @@
       <div class="text">
         <h2 id="contact-title">Contact</h2>
         <p class="lead">Write me a letter. I reply quickly.</p>
-        <form action="mailto:davemeet2505@gmail.com?subject=Hello%20from%20your%20portfolio" method="post" enctype="text/plain">
+        <form action="mailto:davemeet2505@gmail.com" method="get">
           <p>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
@@ -255,7 +255,7 @@
           </p>
           <p>
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+            <textarea id="message" name="body" rows="5" aria-describedby="message-error" required></textarea>
             <span class="error" id="message-error"></span>
           </p>
           <p class="form-status" role="status"></p>

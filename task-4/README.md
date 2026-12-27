@@ -12,6 +12,7 @@ The Day 3 portfolio with JavaScript added in `script.js`. No libraries are used.
 | Valid email format | `getError()` tests the email against `EMAIL_PATTERN` |
 | Message of at least 20 characters | `getError()` counts the characters without spaces at the ends |
 | Error under each field | `checkField()` writes into the `span` below that field |
+| Sending the form | The `submit` listener stops the browser's own submit. `getMailLink()` then builds an email link with the subject and message filled in, which opens the visitor's email app |
 | `addEventListener`, `querySelector`, template literals | Used in all three parts |
 
 If JavaScript is turned off, the links stay visible and the browser's own form checks still work.
