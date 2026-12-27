@@ -1,0 +1,23 @@
+/* Tailwind reads the classes used in these two files and writes output.css */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../script.js";
+
+/* script.js sets data-theme on the html element, so dark: follows the button */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* The portfolio's own colours and fonts, used as bg-ink, text-gold, font-display and so on */
+@theme {
+  --color-ink: #231f3a;
+  --color-brick: #b3202a;
+  --color-gold: #ffc629;
+  --color-sky: #cfecf8;
+  --color-night: #232a63;
+  --color-lilac: #f1effa;
+  --color-midnight: #14162d;
+  --color-dusk: #1c2045;
+  --color-twilight: #2b3168;
+
+  --font-display: Shrikhand, Georgia, serif;
+  --font-body: Rasa, Georgia, serif;
+}

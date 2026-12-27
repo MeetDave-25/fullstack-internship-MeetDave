@@ -1,0 +1,14 @@
+{
+  "name": "meet-dave-portfolio-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day 5: portfolio restyled with Tailwind CSS",
+  "scripts": {
+    "dev": "tailwindcss -i src/input.css -o output.css --watch",
+    "build": "tailwindcss -i src/input.css -o output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-pt-16 scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet Dave portfolio</title>
+  <meta name="description" content="The pop-up book portfolio of Meet Dave, a BCA student and full-stack developer from Ahmedabad who builds web apps and researches explainable AI.">
+  <meta name="theme-color" content="#ffc629">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rasa:wght@400;600&amp;family=Shrikhand&amp;display=swap">
+  <link rel="stylesheet" href="output.css">
+  <!-- Set the saved theme before the page is drawn, so it does not flash -->
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-white font-body text-xl leading-snug text-ink dark:bg-midnight dark:text-lilac dark:scheme-dark">
+
+  <a class="fixed -top-24 left-4 z-20 bg-white px-5 py-3 text-ink focus:top-2" href="#main">Skip to main content</a>
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-10 bg-night px-5 text-white sm:px-10 lg:px-16" aria-label="Main">
+    <div class="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 lg:gap-x-6">
+      <a class="mr-auto font-display text-2xl hover:text-gold lg:text-3xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#top">Meet Dave</a>
+      <button type="button" class="menu-toggle sm:hidden min-h-10 cursor-pointer rounded border-2 border-white px-2 pt-1 text-base md:px-3 md:text-lg leading-tight font-semibold whitespace-nowrap hover:bg-white hover:text-night focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <ul id="menu" class="order-last w-full border-t-2 border-gold py-2 sm:order-none sm:flex sm:w-auto sm:border-0 sm:py-0 lg:gap-4">
+        <li><a class="flex min-h-12 items-center text-xl font-semibold hover:text-gold hover:underline sm:min-h-11 sm:px-1 sm:text-base md:px-1.5 md:text-lg lg:text-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#about">About</a></li>
+        <li><a class="flex min-h-12 items-center text-xl font-semibold hover:text-gold hover:underline sm:min-h-11 sm:px-1 sm:text-base md:px-1.5 md:text-lg lg:text-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#skills">Skills</a></li>
+        <li><a class="flex min-h-12 items-center text-xl font-semibold hover:text-gold hover:underline sm:min-h-11 sm:px-1 sm:text-base md:px-1.5 md:text-lg lg:text-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#projects">Projects</a></li>
+        <li><a class="flex min-h-12 items-center text-xl font-semibold hover:text-gold hover:underline sm:min-h-11 sm:px-1 sm:text-base md:px-1.5 md:text-lg lg:text-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#education">Education</a></li>
+        <li><a class="flex min-h-12 items-center text-xl font-semibold hover:text-gold hover:underline sm:min-h-11 sm:px-1 sm:text-base md:px-1.5 md:text-lg lg:text-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" class="theme-toggle min-h-10 cursor-pointer rounded border-2 border-white px-2 pt-1 text-base md:px-3 md:text-lg leading-tight font-semibold whitespace-nowrap hover:bg-white hover:text-night focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" hidden>Dark mode</button>
+    </div>
+  </nav>
+
+  <!-- HEADER: the cover of the book -->
+  <header id="top" class="bg-gold dark:bg-night px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center lg:gap-16">
+      <div class="flex-1">
+        <h1 class="mb-5 font-display text-6xl leading-none text-balance sm:text-7xl lg:text-9xl dark:text-gold">Meet Dave</h1>
+        <p class="mb-4 max-w-prose text-2xl leading-tight font-semibold">BCA student, full-stack developer and AI researcher from Ahmedabad, looking for an internship with a strong team.</p>
+        <p class="mb-4 max-w-prose">I’ve written books of my own, so I made my portfolio one too. Every section is a new page.</p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a class="inline-block cursor-pointer rounded bg-brick px-6 pt-3.5 pb-3 font-semibold text-white hover:bg-night dark:hover:bg-gold dark:hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="#about">Open the book</a>
+          <a class="underline decoration-2 underline-offset-4 hover:text-brick dark:hover:text-gold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="#contact">Skip to contact</a>
+        </p>
+      </div>
+      <figure class="mx-auto w-full max-w-120 flex-1 lg:max-w-none">
+        <img class="w-full aspect-square object-contain" src="assets/spread-0.webp" alt="A closed red cloth book with Meet Dave stamped on the cover in gold" width="850" height="860">
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ABOUT -->
+    <section id="about" class="px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24" aria-labelledby="about-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:gap-16">
+        <div class="flex-1">
+          <h2 class="mb-5 font-display text-5xl leading-none text-balance sm:text-6xl lg:text-7xl" id="about-title">About</h2>
+          <p class="mb-4 max-w-prose text-2xl leading-tight font-semibold">I think like a chess player: find the problem, plan three steps ahead, then build the thing that solves it.</p>
+          <p class="mb-4 max-w-prose">I’m in the third year of my BCA at L J College of Computer Applications. Most of my time goes into turning ideas into working apps with Python, TypeScript and AI, and into research on AI that can explain its own answers.</p>
+          <p class="mb-4 max-w-prose">Away from the keyboard I play chess, read novels, write, design posters and build games for college events. I also won a mime award at the Gujarat University Youth Fest.</p>
+        </div>
+        <figure class="mx-auto w-full max-w-120 lg:order-first lg:max-w-none lg:flex-1">
+          <img class="w-full aspect-4/3 object-cover" src="assets/spread-1.webp" alt="Pop-up study with a paper cut-out of Meet Dave in a black suit behind a desk, between two tall bookshelves" width="850" height="860" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="bg-sky dark:bg-dusk px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24" aria-labelledby="skills-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:gap-16">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:flex-[1.4]">
+          <h2 class="mb-5 font-display text-5xl leading-none text-balance sm:text-6xl lg:text-7xl sm:col-span-2" id="skills-title">Skills</h2>
+          <div class="border-t-6 border-brick bg-white p-5 dark:border-gold dark:bg-twilight">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Languages</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Python</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">TypeScript</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">C++</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Java</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">C</li>
+            </ul>
+          </div>
+          <div class="border-t-6 border-brick bg-white p-5 dark:border-gold dark:bg-twilight">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Web and backend</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">HTML</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">CSS</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">React</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Next.js</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Tailwind</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Laravel</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Supabase</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Prisma</li>
+            </ul>
+          </div>
+          <div class="border-t-6 border-brick bg-white p-5 dark:border-gold dark:bg-twilight">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">AI and security</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Generative AI</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Explainable AI</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Prompt engineering</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Cybersecurity</li>
+            </ul>
+          </div>
+          <div class="border-t-6 border-brick bg-white p-5 dark:border-gold dark:bg-twilight">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Tools</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Git</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">GitHub</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Vercel</li>
+              <li class="bg-sky px-3 pt-1.5 pb-0.5 font-semibold dark:bg-dusk">Figma</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="mx-auto w-full max-w-120 flex-1 lg:max-w-none">
+          <img class="w-full aspect-4/3 object-cover" src="assets/spread-2.webp" alt="Pop-up tree with a skill written on each leaf" width="850" height="860" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROJECTS: one card for each article -->
+    <section id="projects" class="px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24" aria-labelledby="projects-title">
+      <div class="mx-auto max-w-7xl">
+        <h2 class="mb-5 font-display text-5xl leading-none text-balance sm:text-6xl lg:text-7xl" id="projects-title">Projects</h2>
+
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">AiRA</h3>
+              <p class="mb-2">A full-stack app with team features, file storage and a Prisma database layer, deployed on Vercel.</p>
+              <p class="mb-2 font-semibold">Next.js, TypeScript, Prisma, Tailwind</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://aira-labs.vercel.app">Visit AiRA</a> <a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://github.com/MeetDave-25/AiRA">AiRA code</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-3.webp" alt="Pop-up of three teammates in front of a giant app window with chat bubbles" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">CodeVerse Campus</h3>
+              <p class="mb-2">Coding practice as a game for college students, sorted by year and semester, with badges, streaks and leaderboards.</p>
+              <p class="mb-2 font-semibold">React, TypeScript</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://github.com/MeetDave-25/CodeVerse-cam">CodeVerse code</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-4.webp" alt="Pop-up of a college building behind a winners’ podium with a gold trophy" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Sparsh Divine Art Studio</h3>
+              <p class="mb-2">An online store for handmade candles, resin art and jewellery, with custom orders, WhatsApp ordering and an admin panel.</p>
+              <p class="mb-2 font-semibold">Next.js, Vercel</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://sparsh-divine-art-studio-nine.vercel.app/">Visit the Sparsh store</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-5.webp" alt="Pop-up of a red craft shop with a striped awning and lit candles" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">BudgetBuddy</h3>
+              <p class="mb-2">A budget tracker for students. Log expenses, set monthly limits and see where the money goes.</p>
+              <p class="mb-2 font-semibold">React, TypeScript, Supabase</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://github.com/MeetDave-25/Budget_buddy">BudgetBuddy code</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-6.webp" alt="Pop-up of a pink piggy bank with rupee coins in front of a rising chart" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">CodeSprint Labs</h3>
+              <p class="mb-2">A student internship platform with interactive 3D graphics and animated page transitions.</p>
+              <p class="mb-2 font-semibold">Next.js, Three.js, Framer Motion</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://github.com/MeetDave-25/CodeSprintLabs">CodeSprint Labs code</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-7.webp" alt="Pop-up of a white and red rocket lifting off under a starry sky" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="flex flex-col">
+            <div class="flex flex-1 flex-col">
+              <h3 class="mb-2 font-display text-2xl leading-tight text-balance">SmartAgri</h3>
+              <p class="mb-2">A web app for farmers, designed in Figma and built mobile-first so it stays simple to use in the field.</p>
+              <p class="mb-2 font-semibold">TypeScript, Figma</p>
+              <p class="mt-auto flex flex-wrap gap-x-6 gap-y-1 font-semibold"><a class="py-1.5 text-brick underline decoration-2 underline-offset-4 hover:text-ink dark:text-gold dark:hover:text-lilac focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brick dark:focus-visible:outline-gold" href="https://github.com/MeetDave-25/smartAgri">SmartAgri code</a></p>
+            </div>
+            <figure class="order-first mb-5 bg-gold dark:bg-twilight">
+              <img class="w-full aspect-4/3 object-cover" src="assets/spread-8.webp" alt="Pop-up of a green tractor in a wheat field with a barn, a windmill and a big sun" width="850" height="860" loading="lazy">
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="bg-sky dark:bg-dusk px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24" aria-labelledby="education-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 lg:grid lg:grid-cols-6 lg:items-start lg:gap-x-10 lg:gap-y-0">
+        <div class="lg:contents">
+          <h2 class="mb-5 font-display text-5xl leading-none text-balance sm:text-6xl lg:text-7xl lg:col-span-3" id="education-title">Education</h2>
+          <article class="lg:col-span-3">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Bachelor of Computer Applications</h3>
+            <p class="mb-4 max-w-prose text-2xl leading-tight font-semibold">L J College of Computer Applications, Ahmedabad</p>
+            <p class="mb-4 max-w-prose">Gujarat University, now in my third year. I ranked in the university’s top 10 in each of my first four semesters.</p>
+            <ol class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <li class="bg-white px-4 py-3 dark:bg-twilight">Semester 1 <strong class="block font-display text-3xl font-normal text-brick dark:text-gold">5th</strong></li>
+              <li class="bg-white px-4 py-3 dark:bg-twilight">Semester 2 <strong class="block font-display text-3xl font-normal text-brick dark:text-gold">4th</strong></li>
+              <li class="bg-white px-4 py-3 dark:bg-twilight">Semester 3 <strong class="block font-display text-3xl font-normal text-brick dark:text-gold">4th</strong></li>
+              <li class="bg-white px-4 py-3 dark:bg-twilight">Semester 4 <strong class="block font-display text-3xl font-normal text-brick dark:text-gold">8th</strong></li>
+            </ol>
+          </article>
+          <article class="mt-8 lg:col-span-2 lg:mt-14">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Research</h3>
+            <p class="mb-4 max-w-prose"><strong>An Explainable AI Framework for Early Burnout Risk Detection Using Behavioral and Self-Reported Indicators</strong></p>
+            <p class="mb-4 max-w-prose">The model shows why someone is at risk, not only that they are. It won 3rd best poster at ICMOTARSS in Ahmedabad, <time datetime="2026-03-06">6</time> to <time datetime="2026-03-07">7 March 2026</time>. Mentored by Prof. Parth Joshi.</p>
+          </article>
+
+          <article class="mt-8 lg:col-span-2 lg:mt-14">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Certificates and training</h3>
+            <ul class="grid gap-3">
+              <li><strong class="block">AI Fundamentals</strong> Google on Coursera, <time datetime="2026-08">August 2026</time></li>
+              <li><strong class="block">Vibe Coding Essentials</strong> Scrimba on Coursera, <time datetime="2026-04">April 2026</time></li>
+              <li><strong class="block">Python internship</strong> CodeSprintLab, <time datetime="2025-10">October</time> to <time datetime="2025-11">November 2025</time></li>
+            </ul>
+          </article>
+
+          <article class="mt-8 lg:col-span-2 lg:mt-14">
+            <h3 class="mb-2 font-display text-2xl leading-tight text-balance">Outside the classroom</h3>
+            <ul class="grid gap-3">
+              <li><strong class="block">1st runner-up, CMAT Abhivyakti</strong> Led our team’s talk on AI in India, <time datetime="2026-06">June 2026</time></li>
+              <li><strong class="block">Workshop instructor</strong> Generative AI, prompt engineering and cybersecurity</li>
+              <li><strong class="block">LJ Innovation Village 2026</strong> Team leader for two projects</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="mx-auto w-full max-w-120 lg:col-span-3 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
+          <img class="w-full aspect-4/3 object-cover" src="assets/spread-9.webp" alt="Pop-up of a college building behind four steps marked with my semester ranks: 5th, 4th, 4th and 8th" width="850" height="860" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-night text-white px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24" aria-labelledby="contact-title">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:gap-16">
+        <div class="flex-1">
+          <h2 class="mb-5 font-display text-5xl leading-none text-balance sm:text-6xl lg:text-7xl" id="contact-title">Contact</h2>
+          <p class="mb-4 max-w-prose text-2xl leading-tight font-semibold">Write me a letter. I reply quickly.</p>
+          <form action="mailto:davemeet2505@gmail.com" method="get">
+            <p class="mb-4">
+              <label class="mb-1 block font-semibold" for="name">Name</label>
+              <input class="block w-full rounded border-2 border-white bg-white p-3 text-ink aria-[invalid=true]:border-red-400 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+              <span class="mt-1.5 block font-semibold text-red-200 empty:hidden" id="name-error"></span>
+            </p>
+            <p class="mb-4">
+              <label class="mb-1 block font-semibold" for="email">Email</label>
+              <input class="block w-full rounded border-2 border-white bg-white p-3 text-ink aria-[invalid=true]:border-red-400 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+              <span class="mt-1.5 block font-semibold text-red-200 empty:hidden" id="email-error"></span>
+            </p>
+            <p class="mb-4">
+              <label class="mb-1 block font-semibold" for="message">Message</label>
+              <textarea class="block w-full resize-y rounded border-2 border-white bg-white p-3 text-ink aria-[invalid=true]:border-red-400 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" id="message" name="body" rows="5" aria-describedby="message-error" required></textarea>
+              <span class="mt-1.5 block font-semibold text-red-200 empty:hidden" id="message-error"></span>
+            </p>
+            <p class="form-status font-semibold text-gold not-empty:mb-4" role="status"></p>
+            <p>
+              <button class="inline-block cursor-pointer rounded bg-brick px-6 pt-3.5 pb-3 font-semibold text-white hover:bg-gold hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" type="submit">Send message</button>
+              <small class="mt-3 block text-base">All fields are required, and the message needs at least 20 characters. This opens your email app with the message filled in.</small>
+            </p>
+          </form>
+          <address class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold not-italic">
+            <a class="py-1.5 underline decoration-2 underline-offset-4 hover:text-gold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="mailto:davemeet2505@gmail.com">davemeet2505@gmail.com</a>
+            <a class="py-1.5 underline decoration-2 underline-offset-4 hover:text-gold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="https://www.linkedin.com/in/meet-dave-087868391">LinkedIn</a>
+            <a class="py-1.5 underline decoration-2 underline-offset-4 hover:text-gold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="https://github.com/MeetDave-25">GitHub</a>
+          </address>
+        </div>
+        <figure class="mx-auto w-full max-w-120 flex-1 lg:max-w-none">
+          <img class="w-full aspect-4/3 object-cover" src="assets/spread-10.webp" alt="Pop-up of a red letterbox on a moonlit street with envelopes flying around it" width="850" height="860" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: the back cover -->
+  <footer class="border-t-6 border-gold bg-night text-white px-5 py-14 sm:px-10 sm:py-18 lg:px-16 lg:py-24">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center lg:gap-16">
+      <div class="flex-1">
+        <p class="mb-4 font-display text-4xl leading-tight">Thanks for reading.</p>
+        <p class="mb-4 max-w-prose"><a class="underline decoration-2 underline-offset-4 hover:text-gold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold" href="#top">Read it again from the cover</a></p>
+        <p class="mb-4 max-w-prose"><small class="text-base">© 2026 Meet Dave. Built with HTML, Tailwind CSS and JavaScript. The book and its paper scenes were modelled in Blender.</small></p>
+      </div>
+      <figure class="mx-auto w-full max-w-120 flex-1 lg:max-w-none">
+        <img class="w-full aspect-square object-contain" src="assets/spread-11.webp" alt="The closed book from the back, with The end stamped in gold" width="850" height="860" loading="lazy">
+      </figure>
+    </div>
+  </footer>
+
+</body>
+</html>
