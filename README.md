@@ -31,6 +31,7 @@ This repository contains my tasks, practice work, and projects completed during 
 ## Tasks
 - [Day 2: Semantic HTML portfolio](task-2)
 - [Day 3: Responsive layout with Flexbox and Grid](task-3)
+- [Day 4: JavaScript DOM and form validation](task-4)
 
 The Blender files in `task-2/3d-source` are the source models for the book pictures used in the portfolio. They are not needed to run any page.
 

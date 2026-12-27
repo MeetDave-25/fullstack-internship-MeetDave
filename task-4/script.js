@@ -1,0 +1,130 @@
+// Meet Dave portfolio, Day 4: mobile menu, theme switch and form validation.
+// Plain JavaScript, no libraries.
+
+/* ---------- Mobile menu ---------- */
+const nav = document.querySelector("nav");
+const menuButton = document.querySelector(".menu-toggle");
+const menu = document.querySelector("#menu");
+
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", open);
+  menuButton.textContent = open ? "Close" : "Menu";
+}
+
+nav.classList.add("has-menu");
+menuButton.hidden = false;
+
+menuButton.addEventListener("click", () => {
+  setMenu(!nav.classList.contains("is-open"));
+});
+
+// Close the menu after choosing a section
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+
+/* ---------- Light and dark theme ---------- */
+const themeButton = document.querySelector(".theme-toggle");
+
+// localStorage can be blocked by the browser, so reading and saving are both wrapped
+function getSavedTheme() {
+  try {
+    return localStorage.getItem("theme");
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // The theme still changes, it is just not remembered
+  }
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = `${theme === "dark" ? "Light" : "Dark"} mode`;
+}
+
+themeButton.hidden = false;
+setTheme(getSavedTheme() === "dark" ? "dark" : "light");
+
+themeButton.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  saveTheme(theme);
+});
+
+/* ---------- Contact form validation ---------- */
+const MIN_MESSAGE = 20;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const form = document.querySelector("#contact form");
+const formStatus = document.querySelector(".form-status");
+const fields = [...form.querySelectorAll("input, textarea")];
+
+// Returns the error message for a field, or an empty string when it is valid
+function getError(field) {
+  const value = field.value.trim();
+
+  if (value === "") return `Enter your ${field.name}.`;
+
+  if (field.name === "email" && !EMAIL_PATTERN.test(value)) {
+    return "Enter a valid email, like name@example.com.";
+  }
+
+  if (field.name === "message" && value.length < MIN_MESSAGE) {
+    return `Write at least ${MIN_MESSAGE} characters. You have ${value.length} so far.`;
+  }
+
+  return "";
+}
+
+// Shows or clears the message under the field, and returns true when it is valid
+function checkField(field) {
+  const error = getError(field);
+  document.querySelector(`#${field.id}-error`).textContent = error;
+  field.setAttribute("aria-invalid", error !== "");
+  return error === "";
+}
+
+// Turn off the browser's own pop-ups, so only our messages show
+form.noValidate = true;
+
+fields.forEach((field) => {
+  // Check when leaving a field that has something in it
+  field.addEventListener("blur", () => {
+    if (field.value !== "") checkField(field);
+  });
+
+  // Once a field has an error, update it while typing
+  field.addEventListener("input", () => {
+    formStatus.textContent = "";
+    if (field.getAttribute("aria-invalid") === "true") checkField(field);
+  });
+});
+
+form.addEventListener("submit", (event) => {
+  const invalidFields = fields.filter((field) => !checkField(field));
+
+  if (invalidFields.length > 0) {
+    event.preventDefault();
+    formStatus.textContent = "";
+    invalidFields[0].focus();
+    return;
+  }
+
+  // Everything is valid: the form continues and opens the visitor's email app
+  const name = form.querySelector("#name").value.trim();
+  formStatus.textContent = `Thanks, ${name}. Press send in your email app to finish.`;
+});

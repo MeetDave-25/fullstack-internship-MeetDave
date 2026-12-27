@@ -1,0 +1,207 @@
+/* Meet Dave portfolio, Day 4: Day 3 layout plus a mobile menu, dark theme and form errors.
+   Written mobile first:
+   - base rules        mobile, below 600px
+   - min-width: 600px  tablet
+   - min-width: 1000px desktop */
+
+/* ---------- Colours, fonts and spacing ---------- */
+:root {
+  --ink: #231f3a;
+  --red: #b3202a;
+  --yellow: #ffc629;
+  --sky: #cfecf8;
+  --night: #232a63;
+  --white: #ffffff;
+
+  /* What each colour is used for. The dark theme changes only these. */
+  --page: var(--white);
+  --text: var(--ink);
+  --panel: var(--sky);
+  --card: var(--white);
+  --link: var(--red);
+  --cover: var(--yellow);
+  --cover-title: var(--ink);
+  --picture: var(--yellow);
+
+  --display: Shrikhand, Georgia, serif;
+  --body: Rasa, Georgia, serif;
+
+  --gutter: 1.25rem;
+  --section: 3.5rem;
+  --nav-height: 3.25rem;
+}
+
+/* script.js sets data-theme on the html element */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #14162d;
+  --text: #f1effa;
+  --panel: #1c2045;
+  --card: #2b3168;
+  --link: var(--yellow);
+  --cover: var(--night);
+  --cover-title: var(--yellow);
+  --picture: #3b4388;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.25rem/1.45 var(--body); }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: 4rem; line-height: .95; margin-bottom: 1.25rem; }
+h2 { font-size: 2.75rem; margin-bottom: 1.25rem; }
+h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+p { margin: 0 0 1rem; max-width: 60ch; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+a:hover { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.lead { font-size: 1.45rem; line-height: 1.3; font-weight: 600; }
+
+.skip { position: fixed; left: 1rem; top: -6rem; z-index: 20; padding: .75rem 1.25rem; background: var(--white); color: var(--ink); }
+.skip:focus { top: .5rem; }
+
+/* ---------- Navigation: Flexbox ---------- */
+nav {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  height: var(--nav-height); padding-inline: var(--gutter);
+  background: var(--night); color: var(--white);
+}
+nav ul { display: flex; flex: 1; justify-content: space-between; max-width: 26rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; padding-inline: .4rem; font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+nav a:hover { color: var(--yellow); text-decoration: underline; }
+nav a:focus-visible { outline-color: var(--yellow); outline-offset: -3px; }
+nav .brand { display: none; font: 400 1.5rem/1 var(--display); }
+nav button { min-height: 2.5rem; padding: .3rem .75rem .15rem; border: 2px solid var(--white); background: transparent; font-size: 1.05rem; white-space: nowrap; }
+nav button:hover { background: var(--white); color: var(--night); }
+nav button:focus-visible { outline-color: var(--yellow); }
+
+/* Mobile menu. script.js adds has-menu, so without JavaScript the links stay visible. */
+.has-menu .brand { display: flex; margin-right: auto; padding-inline: 0; }
+.has-menu ul {
+  display: none; position: absolute; inset: 100% 0 auto; max-width: none;
+  padding: .5rem var(--gutter) 1rem; background: var(--night); border-top: 2px solid var(--yellow);
+}
+.has-menu.is-open ul { display: block; }
+.has-menu ul a { min-height: 3rem; padding-inline: 0; font-size: 1.3rem; }
+
+/* ---------- Sections: text and picture, stacked on mobile ---------- */
+.spread, #projects { padding: var(--section) var(--gutter); }
+.spread { display: flex; flex-direction: column; gap: 1.5rem; }
+.spread > figure { width: 100%; max-width: 30rem; margin-inline: auto; }
+/* The pictures have empty space above and below the book, so crop it */
+.spread img, .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Cover */
+.cover { padding-top: calc(var(--nav-height) + 2.5rem); background: var(--cover); }
+.cover h1 { color: var(--cover-title); }
+.cover img, footer img { aspect-ratio: 1; object-fit: contain; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 0; }
+.button, button {
+  display: inline-block; padding: .85rem 1.4rem .7rem; border: 0; border-radius: 4px;
+  background: var(--red); color: var(--white); font: 600 1.25rem/1.2 var(--body);
+  text-decoration: none; cursor: pointer;
+}
+.button:hover, button:hover { background: var(--night); color: var(--white); }
+
+/* ---------- Skills: Grid ---------- */
+#skills { background: var(--panel); }
+#skills .text { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+#skills h2 { margin-bottom: .25rem; }
+.skill-group { padding: 1.25rem; background: var(--card); border-top: 6px solid var(--link); }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.tags li { padding: .3rem .75rem .15rem; background: var(--panel); font-weight: 600; }
+
+/* ---------- Projects: Grid ---------- */
+.project-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+.project { display: flex; flex-direction: column; }
+.project figure { order: -1; margin-bottom: 1.25rem; background: var(--picture); }
+.project .text { display: flex; flex: 1; flex-direction: column; }
+.project p { margin-bottom: .6rem; }
+.project .tech { font-weight: 600; }
+.project .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: auto 0 0; font-weight: 600; }
+.links a { padding-block: .4rem; color: var(--link); }
+.links a:hover { color: var(--text); }
+
+/* ---------- Education ---------- */
+#education { background: var(--panel); }
+#education article + article { margin-top: 2rem; }
+#education ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+#education ul strong { display: block; }
+.ranks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.ranks li { padding: .75rem 1rem; background: var(--card); }
+.ranks strong { display: block; color: var(--link); font: 400 2rem/1.2 var(--display); }
+
+/* ---------- Contact and footer ---------- */
+#contact, footer { background: var(--night); color: var(--white); }
+#contact :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
+#contact a:hover, footer a:hover { color: var(--yellow); }
+#contact button:hover { background: var(--yellow); color: var(--ink); }
+form p { max-width: none; }
+label { display: block; margin-bottom: .25rem; font-weight: 600; }
+input, textarea { display: block; width: 100%; padding: .75rem; border: 2px solid var(--white); border-radius: 4px; background: var(--white); color: var(--ink); font: inherit; }
+textarea { resize: vertical; }
+.error { display: block; color: #ffc9c4; font-weight: 600; }
+.error:not(:empty) { margin-top: .35rem; }
+[aria-invalid="true"] { border-color: #ff7a70; box-shadow: 0 0 0 2px #ff7a70; }
+.form-status { margin: 0; font-weight: 600; color: var(--yellow); }
+.form-status:not(:empty) { margin-bottom: 1rem; }
+.send small { display: block; margin-top: .75rem; }
+address { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-style: normal; font-weight: 600; }
+address a { padding-block: .4rem; }
+footer { border-top: 6px solid var(--yellow); }
+.end { font: 400 2.25rem/1.1 var(--display); }
+
+/* ---------- Tablet: 600px and up ---------- */
+@media (min-width: 600px) {
+  :root { --gutter: 2.5rem; --section: 4.5rem; --nav-height: 4rem; }
+  h1 { font-size: 5rem; }
+  h2 { font-size: 3.5rem; }
+
+  nav { padding-inline: 1.25rem; }
+  nav .brand { display: flex; margin-right: auto; padding-inline: 0; }
+  nav ul, .has-menu ul, .has-menu.is-open ul { display: flex; flex: none; position: static; max-width: none; padding: 0; border: 0; }
+  .has-menu ul a { min-height: 2.75rem; padding-inline: .4rem; font-size: 1.1rem; }
+  .menu-toggle { display: none; }
+
+  .cover, footer.spread { flex-direction: row; align-items: center; }
+  .cover > *, footer.spread > * { flex: 1; }
+
+  #skills .text { grid-template-columns: repeat(2, 1fr); }
+  #skills h2 { grid-column: 1 / -1; }
+  .project-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 2rem; }
+  .ranks { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Desktop: 1000px and up ---------- */
+@media (min-width: 1000px) {
+  :root { --gutter: max(4rem, calc((100vw - 75rem) / 2)); --section: 6rem; }
+  h1 { font-size: 7.5rem; }
+  h2 { font-size: 4.25rem; }
+  nav { gap: 1.5rem; padding-inline: var(--gutter); }
+  nav ul { gap: 1rem; }
+  .has-menu ul a { font-size: 1.25rem; }
+  nav .brand { font-size: 1.75rem; }
+
+  .spread { flex-direction: row; align-items: center; gap: 4rem; }
+  .spread > .text, .spread > figure { flex: 1; max-width: none; }
+
+  #about > figure { order: -1; }
+  #skills > .text { flex: 1.4; }
+  .project-grid { grid-template-columns: repeat(3, 1fr); gap: 4rem 2.5rem; }
+
+  /* Degree beside the picture, then the other three articles in a row */
+  #education { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 2.5rem; align-items: start; }
+  #education > .text { display: contents; }
+  #education h2, #education article:nth-of-type(1) { grid-column: 1 / 4; }
+  #education > figure { grid-column: 4 / 7; grid-row: 1 / 3; align-self: center; }
+  #education article + article { grid-column: span 2; margin-top: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
